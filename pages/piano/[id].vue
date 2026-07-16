@@ -32,18 +32,18 @@ const licenza_link = function(licenza) {
             <div class="row ">
                 <div class="col-12 col-lg-10">
                     <div role="navigation" class="cmp-breadcrumbs">
-                    <nav aria-label="breadcrumb" class="breadcrumb-container">
-                        <ol data-element="breadcrumb" class="breadcrumb p-0">
-                        <li class="breadcrumb-item"><a :href="rootPath">Home</a><span class="separator">/</span></li>
-                        <li class="breadcrumb-item">
-                            <!----><!---->
-                        </li>
-                        <li v-if="data.tipologia != 'PUA'" class="breadcrumb-item"><a :href="rootPath + 'piani'">Pianificazione Generale</a><span class="separator">/</span></li>
-                        <li v-if="data.tipologia == 'PUA'" class="breadcrumb-item"><a :href="rootPath + 'pua'">Pianificazione Attuativa</a><span class="separator">/</span></li>
-                        <li class="breadcrumb-item active">{{ id }}</li>
-                        <!----><!----><!---->
-                        </ol>
-                    </nav>
+                        <nav aria-label="breadcrumb" class="breadcrumb-container">
+                            <ol data-element="breadcrumb" class="breadcrumb p-0">
+                            <li class="breadcrumb-item"><a :href="rootPath">Home</a><span class="separator">/</span></li>
+                            <li class="breadcrumb-item">
+                                <!----><!---->
+                            </li>
+                            <li v-if="data.tipologia != 'PUA'" class="breadcrumb-item"><a :href="rootPath + 'piani'">Pianificazione Generale</a><span class="separator">/</span></li>
+                            <li v-if="data.tipologia == 'PUA'" class="breadcrumb-item"><a :href="rootPath + 'pua'">Pianificazione Attuativa</a><span class="separator">/</span></li>
+                            <li class="breadcrumb-item active">{{ id }}</li>
+                            <!----><!----><!---->
+                            </ol>
+                        </nav>
 
                     </div>
                 </div>

@@ -1,5 +1,7 @@
 
 <script lang="ts" setup>
+import ListaAllegatiPiano from '~/components/listaAllegatiPiano.vue';
+
 
 const { id } = useRoute().params;
 
@@ -74,7 +76,7 @@ const licenza_link = function(licenza) {
                 <div class="row">
                 
                             
-                <div class="col-12 col-lg-4 pt-30 pt-lg-5 ps-lg-5 order-first order-md-last pb-lg-5">
+                <div class="col-12 pt-30 pt-lg-5 pb-lg-5">
                     <div class="link-list-wrap">
                     <h3 class="title-xlarge mb-4 mt-5 mb-lg-10"><span>Piano</span></h3>
                     <ul class="link-list t-primary">
@@ -84,12 +86,14 @@ const licenza_link = function(licenza) {
                     </ul>
 
                     <h3 v-if="data.allegati" class="title-xlarge mb-4 mt-5 mb-lg-10"><span>Allegati:</span></h3>
-                    <ul class="link-list t-primary">
-                        <li v-for="(allegato, index) in data.allegati" class="mb-3 mt-3">
-                            <a class="list-item ps-0 title-medium" :href="config.public.downloadHelper + allegato.documento" target="_blank" rel="noopener noreferrer"><span>{{ index }}) {{ allegato.tipo_display }}</span></a>
-                        </li>
+                    <div class="">
+                        <ul class="link-list t-primary">
+                            <li v-for="(allegato, index) in data.allegati" class="mb-3 mt-3">
+                                <ListaAllegatiPiano :href="config.public.downloadHelper + allegato.documento + '&format=json'" :label="index + ') ' + allegato.tipo_display"></ListaAllegatiPiano>
+                            </li>
 
-                    </ul>
+                        </ul>
+                    </div>
                     <!----><!---->
                     </div>
                 </div>

@@ -29,10 +29,9 @@ const licenza_link = function(licenza) {
 
         <div class="container">
 
-            <div id="main-container" class="container">
-                <div class="row justify-content-center">
-                    <div class="col-12 col-lg-10">
-                        <div role="navigation" class="cmp-breadcrumbs">
+            <div class="row">
+                <div class="col-12 col-lg-10">
+                    <div role="navigation" class="cmp-breadcrumbs">
                         <nav aria-label="breadcrumb" class="breadcrumb-container">
                             <ol data-element="breadcrumb" class="breadcrumb p-0">
                             <li class="breadcrumb-item"><a :href="rootPath">Home</a><span class="separator">/</span></li>
@@ -44,13 +43,11 @@ const licenza_link = function(licenza) {
                             <!----><!----><!---->
                             </ol>
                         </nav>
-
-                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="row justify-content-center row-shadow">
+            <div class="row row-shadow">
                 <div class="col-12 col-lg-10">
                 <div class="cmp-hero">
                     <section class="it-hero-wrapper bg-white align-items-start">

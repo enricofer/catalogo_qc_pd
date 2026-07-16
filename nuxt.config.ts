@@ -23,6 +23,7 @@ export default defineNuxtConfig({
   ],
   runtimeConfig: {
     public: {
+      host: 'https://urbanistica.comune.padova.it',
       rapperProxy: 'https://urbanistica.comune.padova.it/dbtman/',
       downloadHelper: 'https://urbanistica.comune.padova.it/dbtman/documenti/?target=',
       

@@ -132,7 +132,7 @@ const found = reactive({
                     <h2 class="title-xsmall-semi-bold"><span>PIANI IN EVIDENZA</span></h2>
                     <ul class="link-list t-primary">
                         <li v-for="item in data.trending" :key="item.id" class="mb-3 mt-3">
-                                <a class="list-item ps-0 title-medium" :href="rootPath + 'piano/'+item.pua.id_pua"><span>{{ item.pua.id_pua }} {{ item.pua.denominazione }}</span></a>
+                                <a class="list-item ps-0 title-medium" :href="rootPath + 'piano/'+item.pua.id_pua"><span>{{ item.pua.denominazione }}</span></a>
                         </li>
                         <!---->
                     </ul>
