@@ -18,7 +18,8 @@ const fieldNames = features[0].properties
                 </thead>
                 <tbody>
                     <tr v-for="feat in features" :key="feat" >
-                        <th v-for="([field, value]) in Object.entries(feat.properties)" :key="field" scope="row"><small>{{ value }}</small></th>
+                        <th v-if="feat" v-for="([field, value]) in Object.entries(feat.properties)" :key="field" scope="row"><small>{{ value }}</small></th>
+                        <th v-if="!feat" ><small>...</small></th>
                     </tr>
                 </tbody>
             </table>

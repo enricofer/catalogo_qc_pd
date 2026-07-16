@@ -32,7 +32,7 @@ console.log("linKS", label,data.value)
 console.log("aHref", label, aHref)
 
 function downloadSingleFile(f: string) {
-    console.log("download:",basehost + f + "/")
+    console.log("download:",basehost + f)
     window.open(basehost + f, "_blank");
 }
 
@@ -58,7 +58,7 @@ function downloadSingleFile(f: string) {
                     <tr v-for="l in links" :key="l" v-on:click="downloadSingleFile(l.url)">
                         <!-- <th v-for="([field, value]) in Object.entries(l)" v-if="field =='url' && field" :key="field" scope="row"><small>{{ value }}</small></th> -->
                         <td scope="row"><span class="list-item"><small>{{ l.name }}</small></span></td>
-                        <td scope="row"><span class="list-item"><small>{{ l.date }}</small></span></td>
+                        <td scope="row"><small>{{ l.date }}</small></td>
                         <td scope="row"><small>{{ l.size }}</small></td>
                     </tr>
                 </tbody>
@@ -66,3 +66,9 @@ function downloadSingleFile(f: string) {
         </div>
     </div>
 </template>
+
+<style scoped>
+.list-item {
+  cursor: pointer !important;
+}
+</style>

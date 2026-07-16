@@ -105,7 +105,7 @@ const licenza_link = function(licenza) {
 </template>
 
 <style scoped>
-scarica {
+.scarica {
   background-color: #006242 !important;
   color: white;
   padding-left: 15px;
