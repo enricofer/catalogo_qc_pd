@@ -73,7 +73,7 @@ const licenza_link = function(licenza) {
 
             <div class="bg-grey-card">
             <div class="container">
-                <div class="row">
+                <div class="">
                 
                             
                 <div class="col-12 pt-30 pt-lg-5 pb-lg-5">

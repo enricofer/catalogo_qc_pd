@@ -39,10 +39,10 @@ function downloadSingleFile(f: string) {
 </script>
 
 <template>
-    <div class="row col-12">
+    <div class="">
         <div class="list-item ps-0 title-medium col-6"  @click="downloadSingleFile(aHref)" v-if="!isMultiLink" >{{ label }}</div>
         <div class="list-item ps-0 title-medium col-6"  @click="showFilesTable = !showFilesTable" v-if="isMultiLink" >{{ label }}</div>
-        <div class="table-responsive col-12" v-if="isMultiLink && showFilesTable">
+        <div class="table-responsive col-12 pl-5 ml-5" v-if="isMultiLink && showFilesTable">
             <table class="table table-striped">
                 
                 <thead>
