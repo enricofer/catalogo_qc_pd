@@ -4,7 +4,7 @@ import { ref, reactive } from 'vue';
 const config = useRuntimeConfig()
 const baseAPI = config.public.rapperProxy
 
-const { data } = await useFetch(baseAPI + 'piano/?tipologia__in=PI;PAT');
+const { data } = await useFetch(baseAPI + 'piano/?tipologia__in=PI;PAT;Vario');
 //const { data } = await useFetch(baseAPI + 'piano/?tipologia=PI');
 
 //console.log("data trending",data)
