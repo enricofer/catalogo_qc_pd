@@ -50,7 +50,7 @@ const licenza_link = function(licenza) {
             </div>
 
             <div class="row row-shadow">
-                <div class="col-12 col-lg-10">
+                <div class="col-12 col-lg-12">
                 <div class="cmp-hero">
                     <section class="bg-white align-items-start">
                         <div class="pt-0 ps-0 pb-4 pb-lg-60">
@@ -63,7 +63,7 @@ const licenza_link = function(licenza) {
                                     <li class="list-group-item" v-if="data.descrizione != undefined"><span v-html="data.descrizione"></span></li>
                                     <li class="list-group-item">Fase del procedimento di pianificazione: {{ data.stato }} / {{ data.data_stato }}</li>
                                 </ul>
-                                <div class="w-100"><pianoMap :piano="data" :tipologia="data.tipologia"></pianoMap></div>
+                                <div class="w-100 piano-map-600"><pianoMap :piano="data" :tipologia="data.tipologia"></pianoMap></div>
                             </div>
                             <!---->
                         </div>
@@ -81,14 +81,14 @@ const licenza_link = function(licenza) {
                 </div>
                 <div class="col-12 col-lg-8 pt-30 pt-lg-5 ps-lg-5 order-first order-md-last pb-lg-5">
                     <div class="link-list-wrap">
-                    <ul class="link-list t-primary mb-4">
-                        <li v-for="(agg, index) in data.iter"  class="mt-3">
-                            <a class="list-item ps-0 title-medium" :href="rootPath +'iter/' + agg.id.toString() +'/'" ><span>{{agg.data}} {{ agg.titolo }}</span></a>
-                        </li>
+                        <ul class="link-list t-primary mb-4">
+                            <li v-for="(agg, index) in data.iter"  class="mt-3">
+                                <a class="list-item ps-0 title-medium" :href="rootPath +'iter/' + agg.id.toString() +'/'" ><span>{{agg.data}} {{ agg.titolo }}</span></a>
+                            </li>
 
-                        <!---->
-                    </ul>
-                    <!----><!---->
+                            <!---->
+                        </ul>
+                        <!----><!---->
                     </div>
                 </div>
                 </div>
@@ -99,9 +99,13 @@ const licenza_link = function(licenza) {
 </template>
 
 <style scoped>
-scarica {
+.scarica {
   background-color: #006242 !important;
   color: white;
   padding-left: 15px;
+}
+.piano-map-600 {
+  width: 100%;
+  height: 600px;
 }
 </style>

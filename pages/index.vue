@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 
 const config = useRuntimeConfig()
-
 const rootPath = config.app.baseURL
+const baseAPI = config.public.rapperProxy
+const { data } = await useFetch(baseAPI + 'piano/strumenti/HP/');
 
 
 </script>
@@ -25,19 +26,34 @@ const rootPath = config.app.baseURL
                 </div>
 
             <div class="row">
-                <div class="col-12 col-lg-10">
+                <div class="col-12 col-lg-12">
                 <div class="cmp-hero">
                     <section class="it-hero-wrapper bg-white align-items-start">
-                        <div class="it-hero-text-wrapper pt-0 ps-0 pb-4 pb-lg-60">
-                            <h1 data-element="page-name" class="text-black">Settore Urbanistica e servizi catastali</h1>
+                        <div class="it-hero-text-wrapper pt-0 ps-0 pb-3 pb-lg-3">
+                            <h1 data-element="page-name" class="text-black">{{ data.titolo }}</h1>
+                            <h3 class="text-black">{{ data.sottotitolo }}</h3>
                             <div class="hero-text">
-                            <!--<p>Attività di pianificazione</p>
-                            <small>Quadro conoscitivo ai sensi della L.R. 11/2004.</small>-->
+                                
                             </div>
+
                             <!---->
                         </div>
                     </section>
                 </div>
+
+                                <p v-html="data.descrizione"></p>
+                                <ul class="list-group list-group-flush">
+
+                                    <template v-for="sezione in data.contenuti" :key="sezione.id">
+                                        <h3>{{ sezione.sezione }}</h3>
+                                        <li class="list-group-item" v-for="elaborato in sezione.elaborati" :key="elaborato.id">
+                                            <a :href="elaborato.href">
+                                                <h2>{{ elaborato.denom }}</h2>
+                                            </a>
+                                        </li>
+                                    </template>
+
+                                </ul>
                 </div>
             </div>
         </div>
@@ -76,3 +92,5 @@ const rootPath = config.app.baseURL
     </div>
 </template>
 
+<style scoped>
+</style>
