@@ -4,7 +4,7 @@
 const config = useRuntimeConfig()
 const baseAPI = config.public.rapperProxy
 
-const { data } = await useFetch(baseAPI + 'piano/?tipologia=PI');
+const { data } = await useFetch(baseAPI + 'codifica/piano/?tipologia=PI');
 
 console.log("DATA",data.value)
 

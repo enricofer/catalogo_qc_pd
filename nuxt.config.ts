@@ -21,12 +21,29 @@ export default defineNuxtConfig({
     //'~/assets/font-override.css',
     //'bootstrap-italia/dist/css/bootstrap-italia.min.css'
   ],
+  vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          silenceDeprecations: [
+            'mixed-decls',
+            'color-functions',
+            'global-builtin'
+          ]
+        }
+      }
+    }
+  },
   runtimeConfig: {
     public: {
+      //host: 'https://urbanistica.comune.padova.it',
+      //rapperProxy: 'http://10.10.21.50:8989/pua/',
+      //downloadHelper: 'https://urbanistica.comune.padova.it/dbtman/codifica/documenti/?target=',
+      
       host: 'https://urbanistica.comune.padova.it',
       rapperProxy: 'https://urbanistica.comune.padova.it/dbtman/',
-      downloadHelper: 'https://urbanistica.comune.padova.it/dbtman/documenti/?target=',
-      
+      downloadHelper: 'https://urbanistica.comune.padova.it/dbtman/codifica/documenti/?target=',
+
       //rapperProxy: 'https://rapper.comune.padova.it/proxy/',
       //rapperProxy: 'https://rapper.comune.padova.it/dbtman/',
       //downloadHelper: 'https://rapper.comune.padova.it/dbtman/documenti/?target=',

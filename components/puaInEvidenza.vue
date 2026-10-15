@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     const config = useRuntimeConfig()
     const baseAPI = config.public.rapperProxy // see nuxt.config.ts
-    const { data } = await useFetch(baseAPI + 'iter/?tipologia=PUA');
+    const { data } = await useFetch(baseAPI + 'codifica/iter/?tipologia=PUA');
     const inEvidenza = computed(() => { return data.value.pubblicazioni.slice(0,8) })
     const rootPath = config.app.baseURL
 </script>

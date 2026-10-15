@@ -8,9 +8,9 @@ const { id } = useRoute().params;
 
 //const { data } = await useFetch(baseAPI + 'piano/?tipologia=PI');
 
-const { data: piano } = await useFetch(baseAPI + 'piano/strumenti/'+id+'/');
+const { data: piano } = await useFetch(baseAPI + 'codifica/piano/strumenti/'+id+'/');
 
-const { data: crono } = await useFetch(baseAPI + 'piano/?tipologia='+id);
+const { data: crono } = await useFetch(baseAPI + 'codifica/piano/?tipologia='+id);
 
 const rootPath = config.app.baseURL
 

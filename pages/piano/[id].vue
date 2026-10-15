@@ -8,7 +8,7 @@ const baseAPI = config.public.rapperProxy
 
 console.log(id)
 
-const { data } = await useFetch(baseAPI + 'piano/' + id + '/');
+const { data } = await useFetch(baseAPI + 'codifica/piano/' + id + '/');
 
 const rootPath = config.app.baseURL
 

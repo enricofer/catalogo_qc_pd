@@ -4,7 +4,7 @@ import { ref, reactive } from 'vue';
 const config = useRuntimeConfig()
 const baseAPI = config.public.rapperProxy // see nuxt.config.ts
 
-const { data } = await useFetch(baseAPI + 'iter/?tipologia__in=PAT;PI;PUA');
+const { data } = await useFetch(baseAPI + 'codifica/iter/?tipologia__in=PAT;PI;PUA');
 
 const searchTerm = defineModel();
 

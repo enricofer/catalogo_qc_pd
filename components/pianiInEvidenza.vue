@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     const config = useRuntimeConfig()
     const baseAPI = config.public.rapperProxy // see nuxt.config.ts
-    const { data } = await useFetch(baseAPI + 'piano/?tipologia__in=PAT;PI');
+    const { data } = await useFetch(baseAPI + 'codifica/piano/?tipologia__in=PAT;PI');
     const inEvidenza = computed(() => { return data.value.piani.slice(0,8) })
     const rootPath = config.app.baseURL
 </script>

@@ -8,7 +8,7 @@ const { id } = useRoute().params;
 const config = useRuntimeConfig()
 const baseAPI = config.public.rapperProxy
 
-const { data } = await useFetch(baseAPI + 'iter/' + id + '/');
+const { data } = await useFetch(baseAPI + 'codifica/iter/' + id + '/');
 
 const rootPath = config.app.baseURL
 
