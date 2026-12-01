@@ -126,7 +126,7 @@ useHead({
                               <NuxtLink :prefetch="false" class="main-nav-link nav-link text-truncate" to="/iterapp"><span>Iter di approvazione</span></NuxtLink>
                           </li>
                           <li class="nav-item">
-                              <NuxtLink :prefetch="false" class="main-nav-link nav-link text-truncate" to="https://urbanistica.comune.padova.it/norme/"><span>Norme</span></NuxtLink>
+                              <NuxtLink :prefetch="false" class="main-nav-link nav-link text-truncate" to="https://urbanistica.comune.padova.it/norme/index.php/Indice_dei_contenuti"><span>Norme</span></NuxtLink>
                           </li>
                           <li class="nav-item">
                               <NuxtLink :prefetch="false" class="main-nav-link nav-link text-truncate" to="https://urbanistica.comune.padova.it/dbtman/prod/"><span>DBT manager</span></NuxtLink>

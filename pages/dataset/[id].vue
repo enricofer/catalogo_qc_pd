@@ -6,7 +6,13 @@ const { id } = useRoute().params;
 const config = useRuntimeConfig()
 const baseAPI = config.public.rapperProxy // see nuxt.config.ts
 
-const { data } = await useFetch(baseAPI + 'qc/dataset/' + id + '/');
+const { data, error } = await useFetch(baseAPI + 'qc/dataset/' + id + '/');
+
+if (error.value) {
+  console.error('Errore API:', error.value)
+}
+
+console.log('Data:', data.value)
 
 const rootPath = config.app.baseURL
 
@@ -76,7 +82,7 @@ const licenza_link = function(licenza) {
                 <div class="col-12">
                     <h2 class="title-xxlarge mb-4 mt-5 mb-lg-10"> Altre informazioni </h2>
                 </div>
-                <div class="col-12 col-lg-8  pb-lg-50">
+                <div class="col-12 col-lg-8  pb-lg-50 order-1 order-lg-1">
 
 
                     <ul  v-if="!data.riservato" class="list-group list-group-flush">
@@ -101,7 +107,7 @@ const licenza_link = function(licenza) {
                     <p v-if="data.riservato">Dataset con limitazioni di accesso. Rivolgersi agli uffici per eventuale disponibilità</p>
                     <!---->
                 </div>
-                <div class="col-12 col-lg-4 pt-30 pt-lg-5 ps-lg-5 order-first order-md-last pb-lg-5">
+                <div class="col-12 col-lg-4 pt-30 pt-lg-5 ps-lg-5 order-last order-md-last pb-lg-5">
                     <div class="link-list-wrap">
                     <h2 class="title-small-semi-bold"><span>AGGIORNAMENTI DEL DATASET</span></h2>
                     <ul class="link-list t-primary">

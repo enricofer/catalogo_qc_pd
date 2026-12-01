@@ -3,8 +3,13 @@
 const config = useRuntimeConfig()
 const rootPath = config.app.baseURL
 const baseAPI = config.public.rapperProxy
-const { data } = await useFetch(baseAPI + 'codifica/piano/strumenti/HP/');
+const { data, error } = await useFetch(baseAPI + 'codifica/piano/strumenti/HP/');
 
+if (error.value) {
+  console.error('Errore API:', error.value)
+}
+
+console.log("HP", data)
 
 </script>
 

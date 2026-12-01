@@ -1,7 +1,7 @@
 <script lang="ts" setup>
     const config = useRuntimeConfig()
     const baseAPI = config.public.rapperProxy // see nuxt.config.ts
-    const { data } = await useFetch(baseAPI + 'codifica/piano/');
+    const { data, error } = await useFetch(baseAPI + 'codifica/piano/');
     const inEvidenza = computed(() => { return data.value.piani.slice(0,8) })
     const rootPath = config.app.baseURL
     console.log(inEvidenza)
@@ -15,5 +15,6 @@
 
             <!---->
         </ul>
+        <p v-if="error">ERRORE DI CONNESSIONE API:  {{ error }}</p>
     </div>
 </template>

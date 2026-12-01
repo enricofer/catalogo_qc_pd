@@ -10,13 +10,19 @@ const basehost = config.public.host
 
 const { data } = await useFetch(url);
 
+console.log(data)
+
 const isMultiLink = computed(() => data.value.files.length > 1)
 
 const isValidKey = computed((k) => k != 'icon' && k != 'url')
 
 const aHref = computed(() => data.value?.files?.[0])
 
-const links = computed(() => data.value?.files)
+//const links = computed(() => data.value?.files)
+
+const links = computed(() =>
+  [...(data.value?.files ?? [])].sort((a, b) => a.name.localeCompare(b.name))
+)
 
 //if (isDirectLink) {
 //    const a_href = data.value.files[0].url

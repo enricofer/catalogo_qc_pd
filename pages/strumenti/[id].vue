@@ -50,7 +50,7 @@ console.log("DATA",crono.value)
                                 <h3 class="text-black">{{ piano.sottotitolo }}</h3>
                                 <p v-html="piano.descrizione"></p>
                                 <div class="row">
-                                    <div class="col-5 col-lg-5">
+                                    <div class="col-12 col-lg-5 order-2 order-lg-1">
                                         <ul class="list-group">
                                             
                                             <div v-for="sezione in piano.contenuti"><h4>{{ sezione.sezione }}</h4>
@@ -66,8 +66,14 @@ console.log("DATA",crono.value)
                                         <div class="list-group">
                                         </div>
                                     </div>
-                                    <div class="col-7 col-lg-7">
-                                        <div class="w-100 piano-map-square"><pianoMap piano="" :tipologia="piano.sigla" :wms="piano.layers"></pianoMap></div>
+                                    <div class="col-12 col-lg-7 order-1 order-lg-2">
+                                        <div class="w-100 piano-map-square">
+                                            <pianoMap 
+                                                piano="" 
+                                                :tipologia="piano.sigla" 
+                                                :wms="piano.layers" 
+                                                :extent="[1722913.8576,5029380.1826,1727870.7946,5034159.0261]">
+                                            </pianoMap></div>
                                         <p>Rappresentazione Cartografica</p>
                                     </div>
                                 </div>

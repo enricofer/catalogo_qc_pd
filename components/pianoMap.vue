@@ -21,6 +21,7 @@ import { ref, useTemplateRef, onMounted, reactive } from 'vue'
 const pianoItem = useAttrs().piano;
 const tipologia = useAttrs().tipologia;
 const wms_layers = useAttrs().wms;
+const extent = useAttrs().extent;
 
 const queryResult = reactive({
     features: []
@@ -166,7 +167,10 @@ onMounted(async () => {
 
     const switcher = new LayerSwitcher;
     map.addControl(switcher);
-    if (pianoItem) {
+    if (extent) {
+        console.log("extent", extent)
+        map.getView().fit(extent);
+    } else if (pianoItem) {
         map.getView().fit(buffer(perimPiano.getSource().getExtent(),50));
     } else {
         map.getView().fit(buffer([1719679,5024842,1732966,5037745],500));
